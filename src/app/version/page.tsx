@@ -29,22 +29,22 @@ const VERSIONS: Version[] = [
   },
   {
     name: "v4",
-    path: "/",
-    status: "actual",
+    path: "/v4",
+    status: "archivada",
     description:
-      "La interfaz que ve el público. Vive en la raíz; las direcciones /v4/… que ya se compartieron redirigen aquí.",
+      "La interfaz que estuvo en la raíz hasta diciembre de 2026. Se conserva como referencia, fuera de los buscadores.",
     sections: [
-      { label: "Playlist", path: "/playlist" },
-      { label: "Discos", path: "/albums" },
-      { label: "Experience", path: "/experience" },
+      { label: "Playlist", path: "/v4/playlist" },
+      { label: "Discos", path: "/v4/albums" },
+      { label: "Experience", path: "/v4/experience" },
     ],
   },
   {
-    name: "Versión anterior",
-    path: "/old-version",
-    status: "archivada",
+    name: "Interfaz principal",
+    path: "/",
+    status: "actual",
     description:
-      "La home previa a la v4. Se conserva como referencia, fuera de los buscadores.",
+      "La interfaz que ve el público. Vive en la raíz; /old-version, su dirección anterior, redirige aquí.",
   },
 ];
 
