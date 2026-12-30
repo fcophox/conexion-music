@@ -48,7 +48,7 @@
   --color-emerald-500: #FFC400;
   --color-emerald-600: #D08D00;
   
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-roboto);
   --font-mono: var(--font-geist-mono);
 
   --animate-fade-in: fade-in 0.3s ease-out;
@@ -76,7 +76,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
 }
 
