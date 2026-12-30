@@ -856,41 +856,6 @@ export default function HomeClient({
   };
 
   // Helper to draw geometric/gradient album art using CSS or load image
-  // Menú principal en desktop: vive arriba a la derecha, a la altura del buscador.
-  // Por debajo de lg sigue funcionando la barra inferior fija.
-  // Todos los botones comparten alto y ancho para que la card se lea pareja.
-  const navButtonClass = (active: boolean) =>
-    `flex h-10 w-[150px] shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${active ? "bg-white text-black" : "text-zinc-300 hover:bg-white/10 hover:text-white"}`;
-
-  const topNav = (
-    <nav
-      aria-label="Navegación principal"
-      className="pointer-events-auto flex shrink-0 items-center gap-1 rounded-full bg-[#121212] p-1 shadow-xl shadow-black/50"
-    >
-      <button onClick={goHome} className={navButtonClass(isHomeActive)}>
-        <HomeIcon className="h-5 w-5" />
-        <span>Inicio</span>
-      </button>
-      <button onClick={openAbout} className={navButtonClass(isAboutOpen)}>
-        <Info className="h-5 w-5" />
-        <span>Sobre conexión</span>
-      </button>
-      <button onClick={() => router.push("?view=universo", { scroll: false })} className={navButtonClass(isUniversoOpen)}>
-        <Globe className="h-5 w-5" />
-        <span>Universo</span>
-      </button>
-    </nav>
-  );
-
-  // El menú vive fijo al viewport (no dentro del header de cada vista) para que
-  // caiga siempre en el mismo pixel: 12px del borde de la card + 28px/20px del header.
-  // Las cards ocupan todo el ancho, así que el menú va siempre al extremo derecho.
-  const floatingTopNav = (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] hidden justify-center px-3 pt-3 xl:flex">
-      <div className="flex w-full justify-end pr-7 pt-5">{topNav}</div>
-    </div>
-  );
-
   // Reemplaza al buscador en las páginas internas: mismo alto y tratamiento visual.
   const backButton = (onClick: () => void, label: string) => (
     <button
@@ -980,7 +945,9 @@ export default function HomeClient({
           totalMinutes={totalMinutes}
           isHomeActive={isHomeActive}
           activeAlbumId={selectedAlbum?.id}
+          isAboutActive={isAboutOpen}
           onHome={goHome}
+          onAbout={openAbout}
           onOpenAlbum={(albumId) => updateUrl(albumId, null)}
           player={
             <AnimatePresence>
@@ -1101,13 +1068,14 @@ export default function HomeClient({
                   </div>
                 </div>
 
-                {/* Header — matches Home header position */}
-                <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 rounded-t-xl p-4 md:px-7 md:py-5 lg:flex-nowrap">
+                {/* Volver, arriba a la derecha. En lg+ sale del flujo para que el
+                    título de la canción suba a su misma altura. */}
+                <header className="sticky top-0 z-30 flex items-center justify-end rounded-t-xl p-4 md:px-7 md:py-5 lg:absolute lg:right-0">
                   {backButton(() => updateUrl(selectedAlbum?.id || null, null), "Volver al disco")}
                 </header>
 
               {/* Main Content Layout (mobile y tablet) */}
-              <div className="flex-1 w-full px-4 md:px-7 py-4 md:py-6 relative z-20 flex flex-col gap-6 pb-44 md:pb-52 lg:pb-24 xl:pb-8 lg:hidden">
+              <div className="flex-1 w-full px-4 md:px-7 relative z-20 flex flex-col gap-6 pb-44 md:pb-52 lg:pb-24 xl:pb-8 lg:hidden">
 
                 {/* Left Column: Cover and Info (Sticky on scroll) */}
                 <div className="w-full shrink-0 flex flex-col items-center text-center space-y-4 md:space-y-5">
@@ -1163,7 +1131,7 @@ export default function HomeClient({
               {/* DESKTOP: misma ficha que la página del disco, con la letra en lugar   */}
               {/* del listado de canciones. Solo la letra hace scroll.                  */}
               {/* ===================================================================== */}
-              <div className="relative z-10 mx-auto hidden min-h-0 w-full max-w-[1400px] flex-1 grid-cols-[320px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] items-start gap-x-12 gap-y-6 px-4 md:px-7 pt-10 lg:grid xl:gap-x-14">
+              <div className="relative z-10 mx-auto hidden min-h-0 w-full max-w-[1400px] flex-1 grid-cols-[320px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] items-start gap-x-12 gap-y-6 px-4 md:px-7 pt-9 lg:grid xl:gap-x-14">
 
                 {/* ROW 1: Title (ocupa ambas columnas) */}
                 <div className="col-span-2 flex flex-col w-full">
@@ -1171,7 +1139,7 @@ export default function HomeClient({
                     Canción · {selectedTrackForLyrics.album}{lyricsAlbum ? ` ${lyricsAlbum.year}` : ""}
                   </span>
 
-                  <h1 className="mt-2 break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-lg xl:text-5xl">
+                  <h1 className="mt-2 break-words pr-44 text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-lg xl:text-5xl">
                     {selectedTrackForLyrics.title}
                   </h1>
 
@@ -1247,14 +1215,16 @@ export default function HomeClient({
                 </div>
               </div>
 
-              {/* Header — matches Home header position */}
-              <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 rounded-t-xl p-4 md:px-7 md:py-5 lg:flex-nowrap">
+              {/* Volver, arriba a la derecha. Aquí se desplaza toda la página, así
+                  que sigue siendo sticky y no tapa los clics del contenido. */}
+              <header className="pointer-events-none sticky top-0 z-30 flex items-center justify-end rounded-t-xl p-4 md:px-7 md:py-5 [&>button]:pointer-events-auto">
                 {backButton(() => updateUrl(null, null), "Volver al inicio")}
               </header>
 
-              {/* Contenido con el mismo ancho máximo y ritmo que el home */}
-              <div className="relative z-10 mx-auto w-full max-w-[1400px] pb-44 md:pb-52 lg:pb-24 xl:pb-8">
-                <section className="px-4 pb-8 pt-2 md:px-7 animate-fade-in">
+              {/* Contenido con el mismo ancho máximo y ritmo que el home. En lg+ el
+                  margen negativo (alto del header) lo sube a la altura de Volver. */}
+              <div className="relative z-10 mx-auto w-full max-w-[1400px] lg:-mt-[88px] pb-44 md:pb-52 lg:pb-24 xl:pb-8">
+                <section className="px-4 pb-8 md:px-7 lg:pt-9 animate-fade-in">
                   <p className="mb-1 text-xs font-semibold tracking-widest text-[#FFD54F] uppercase">Tu música. Tu conexión.</p>
                   <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">Sobre conexión</h1>
                   <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300 md:text-base">
@@ -1590,8 +1560,9 @@ export default function HomeClient({
                 </div>
               </div>
 
-              {/* Header — matches Home header position */}
-              <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 rounded-t-xl p-4 md:px-7 md:py-5 lg:flex-nowrap">
+              {/* Volver, arriba a la derecha. En lg+ sale del flujo para que el
+                  título del disco suba a su misma altura. */}
+              <header className="sticky top-0 z-30 flex items-center justify-end rounded-t-xl p-4 md:px-7 md:py-5 lg:absolute lg:right-0">
                 {backButton(() => updateUrl(null, null), "Volver al inicio")}
               </header>
 
@@ -1599,7 +1570,7 @@ export default function HomeClient({
               <div className="relative mx-auto flex w-full max-w-[1400px] flex-col pb-44 md:pb-52 lg:pb-24 xl:pb-8 lg:hidden">
 
                 {/* Album Hero Info */}
-                <div className="relative z-10 flex flex-col items-center gap-6 px-4 md:px-7 pb-8 pt-5 md:flex-row md:items-end md:pb-10 md:pt-12">
+                <div className="relative z-10 flex flex-col items-center gap-6 px-4 md:px-7 pb-8 md:flex-row md:items-end md:pb-10">
 
                   {/* Album cover */}
                   <div className="flex aspect-square w-[min(48vw,180px)] shrink-0 items-center justify-center overflow-hidden rounded-md bg-zinc-900 shadow-2xl shadow-black/60 md:w-40 lg:w-48">
@@ -1746,7 +1717,7 @@ export default function HomeClient({
               {/* ===================================================================== */}
               {/* Solo el tracklist hace scroll: la cuadrícula ocupa el alto
                   disponible y la fila inferior se limita con minmax(0,1fr). */}
-              <div className="relative z-10 mx-auto hidden min-h-0 w-full max-w-[1400px] flex-1 grid-cols-[320px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] items-start gap-x-12 gap-y-6 px-4 md:px-7 pt-10 lg:grid xl:gap-x-14">
+              <div className="relative z-10 mx-auto hidden min-h-0 w-full max-w-[1400px] flex-1 grid-cols-[320px_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] items-start gap-x-12 gap-y-6 px-4 md:px-7 pt-9 lg:grid xl:gap-x-14">
                 
                 {/* ROW 1: Title and Intro (ocupa ambas columnas para que la intro respire a lo ancho) */}
                 <div className="col-span-2 flex flex-col w-full">
@@ -1754,7 +1725,7 @@ export default function HomeClient({
                     Álbum {selectedAlbum.year}
                   </span>
 
-                  <h1 className="mt-2 break-words text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-lg xl:text-5xl">
+                  <h1 className="mt-2 break-words pr-44 text-4xl font-black leading-[0.95] tracking-[-0.04em] text-white drop-shadow-lg xl:text-5xl">
                     {selectedAlbum.title}
                   </h1>
 
@@ -2023,11 +1994,9 @@ export default function HomeClient({
           )}
         </AnimatePresence>
 
-        {/* MENÚ FLOTANTE DESKTOP — fijo al viewport, idéntico en todas las vistas */}
-        {floatingTopNav}
-
-        {/* BOTTOM NAVIGATION BAR (all screen sizes, per wireframe) */}
-        <nav className="fixed bottom-0 left-0 right-0 h-16 md:h-20 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 flex justify-around md:justify-end md:gap-4 items-center md:pr-8 z-50 xl:hidden">
+        {/* BARRA INFERIOR: menú en móvil y tablet. En lg+ el menú vive en la
+            barra lateral. */}
+        <nav className="fixed bottom-0 left-0 right-0 h-16 md:h-20 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-900 flex justify-around md:justify-end md:gap-4 items-center md:pr-8 z-50 lg:hidden">
           <button
             onClick={goHome}
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isHomeActive ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
@@ -2051,6 +2020,7 @@ export default function HomeClient({
             <span className="text-[10px] md:text-[15px] font-medium">Marketplace</span>
           </button>
           */}
+          {/* Ocultado temporalmente
           <button
             onClick={() => router.push("?view=universo", { scroll: false })}
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isUniversoOpen ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
@@ -2058,6 +2028,7 @@ export default function HomeClient({
             <Globe className="w-5 h-5 md:w-6 md:h-6" />
             <span className="text-[10px] md:text-[15px] font-medium">Universo</span>
           </button>
+          */}
         </nav>
 
         {/* Toast Notification */}

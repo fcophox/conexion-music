@@ -55,6 +55,12 @@ Mantenedor web protegido por login para gestionar el catálogo.
 - **Reordenar**: arrastra las canciones por la manija (⋮⋮) de la izquierda y pulsa
   **Guardar orden**. El nuevo orden se persiste y el home lo toma al recargar.
 
+- **Sincronizar la letra**: abre una canción, pulsa **Revisar sincronización** y
+  luego la varita. Escucha el audio con Whisper y pone el segundo de cada verso;
+  los que no coinciden con lo que se canta quedan en rojo. Solo funciona en el
+  panel local: necesita `uv` y `ffmpeg`, y la primera vez descarga el modelo
+  (1,5 GB). Desde la terminal: `npm run align -- --dry-run "Apagar"`.
+
 ### Dónde viven los datos
 
 - `data/catalog.json` — fuente de verdad del catálogo (álbumes, canciones y su

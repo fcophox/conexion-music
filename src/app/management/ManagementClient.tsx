@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import LyricsSyncer from "./LyricsSyncer";
-import { estimateTimings, isSynced, parseLyrics, serializeLyrics } from "@/lib/lyrics";
 import {
   GripVertical,
   Play,
@@ -2587,16 +2586,7 @@ function TrackDetailsDrawer({
               {!syncingLyrics && lyrics.trim() && (
                 <button
                   type="button"
-                  onClick={() => {
-                    // Sin tiempos guardados: parte de los automáticos (los
-                    // mismos que ve el público) para revisar y corregir.
-                    const parsed = parseLyrics(lyrics);
-                    if (!isSynced(parsed)) {
-                      setLyrics(serializeLyrics(estimateTimings(parsed, track.duration)));
-                      setSaved(false);
-                    }
-                    setSyncingLyrics(true);
-                  }}
+                  onClick={() => setSyncingLyrics(true)}
                   className="ml-auto text-xs font-semibold text-emerald-400 hover:text-emerald-300 cursor-pointer"
                 >
                   Revisar sincronización
@@ -2606,7 +2596,6 @@ function TrackDetailsDrawer({
             {syncingLyrics ? (
               <LyricsSyncer
                 trackId={track.id}
-                duration={track.duration}
                 lyrics={lyrics}
                 onChange={(next) => {
                   setLyrics(next);
