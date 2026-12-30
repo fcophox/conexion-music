@@ -936,7 +936,7 @@ export default function HomeClient({
         </div>
       )}
 
-      <div className="flex h-screen w-full bg-zinc-950 text-zinc-100 overflow-hidden font-sans select-none">
+      <div className="texto-ampliado flex h-screen w-full bg-zinc-950 text-zinc-100 overflow-hidden font-sans select-none">
 
         {/* BIBLIOTECA LATERAL: acompaña al home y a las páginas internas */}
         <LibrarySidebar
@@ -982,7 +982,7 @@ export default function HomeClient({
                       </button>
                     </div>
 
-                    <div className="mt-3 flex items-center gap-2 font-mono text-[10px] text-zinc-400">
+                    <div className="mt-3 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
                       <span className="shrink-0">{formatTime(displayTime)}</span>
                       <div onClick={handleSeek} className="h-1 flex-1 cursor-pointer overflow-hidden rounded-full bg-zinc-800/80">
                         <div className="pointer-events-none h-full bg-zinc-100 transition-all duration-300" style={{ width: `${progress}%` }} />
@@ -1121,7 +1121,7 @@ export default function HomeClient({
                     duration={isLyricsTrackCurrent ? displayDuration : selectedTrackForLyrics.duration}
                     isCurrent={isLyricsTrackCurrent}
                     onSeek={seekTo}
-                    className="text-zinc-300 text-xs md:text-sm font-medium leading-relaxed md:leading-loose tracking-wide font-sans select-text max-w-3xl pt-2 pb-24 md:pb-28 pr-4"
+                    className="text-zinc-300 text-base font-medium leading-relaxed md:leading-loose tracking-wide font-sans select-text max-w-3xl pt-2 pb-24 md:pb-28 pr-4"
                   />
                 </div>
 
@@ -1135,7 +1135,7 @@ export default function HomeClient({
 
                 {/* ROW 1: Title (ocupa ambas columnas) */}
                 <div className="col-span-2 flex flex-col w-full">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-zinc-400">
                     Canción · {selectedTrackForLyrics.album}{lyricsAlbum ? ` ${lyricsAlbum.year}` : ""}
                   </span>
 
@@ -1144,7 +1144,7 @@ export default function HomeClient({
                   </h1>
 
                   {lyricsAlbumIntro && (
-                    <p className="mt-5 max-w-[640px] whitespace-pre-wrap text-[13px] leading-relaxed text-zinc-300 animate-fade-in">
+                    <p className="mt-5 max-w-[640px] whitespace-pre-wrap text-[14px] leading-relaxed text-zinc-300 animate-fade-in">
                       {lyricsAlbumIntro}
                     </p>
                   )}
@@ -1166,11 +1166,11 @@ export default function HomeClient({
                       {isLyricsTrackPlaying
                         ? <Pause className="h-5 w-5" fill="currentColor" />
                         : <Play className="h-5 w-5" fill="currentColor" />}
-                      <span className="text-[11px] text-zinc-400">{isLyricsTrackPlaying ? "Pausar" : "Reproducir"}</span>
+                      <span className="text-[12px] text-zinc-400">{isLyricsTrackPlaying ? "Pausar" : "Reproducir"}</span>
                     </button>
                     <div className="flex flex-col items-center gap-2.5">
                       <Hourglass className="h-5 w-5 text-zinc-300" />
-                      <span className="text-[11px] text-zinc-400">{formatTime(selectedTrackForLyrics.duration)}</span>
+                      <span className="text-[12px] text-zinc-400">{formatTime(selectedTrackForLyrics.duration)}</span>
                     </div>
                     <button
                       onClick={(e) => handleLike(e, selectedTrackForLyrics.id, selectedTrackForLyrics.likes)}
@@ -1178,7 +1178,7 @@ export default function HomeClient({
                       aria-label={`Me gusta ${selectedTrackForLyrics.title}`}
                     >
                       <HandIcon className="h-5 w-5" />
-                      <span className="text-[11px] text-zinc-400">{localLikes[selectedTrackForLyrics.id] ?? selectedTrackForLyrics.likes}</span>
+                      <span className="text-[12px] text-zinc-400">{localLikes[selectedTrackForLyrics.id] ?? selectedTrackForLyrics.likes}</span>
                     </button>
                   </div>
                 </div>
@@ -1191,7 +1191,7 @@ export default function HomeClient({
                     duration={isLyricsTrackCurrent ? displayDuration : selectedTrackForLyrics.duration}
                     isCurrent={isLyricsTrackCurrent}
                     onSeek={seekTo}
-                    className="max-w-3xl pt-3 text-sm font-medium leading-loose tracking-wide text-zinc-300 select-text"
+                    className="max-w-3xl pt-3 text-lg font-medium leading-loose tracking-wide text-zinc-300 select-text"
                   />
                 </div>
 
@@ -1351,7 +1351,7 @@ export default function HomeClient({
                         {/* Text & Price Details */}
                         <div className="p-2 md:p-4 flex-1 flex flex-col justify-between gap-3">
                           <div className="space-y-1">
-                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">{product.category}</span>
+                            <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest">{product.category}</span>
                             <h4 className="font-semibold text-xs md:text-sm text-white group-hover:text-[#FFC400] transition-colors leading-snug line-clamp-1">
                               {product.name}
                             </h4>
@@ -1418,7 +1418,7 @@ export default function HomeClient({
                   <span
                     onMouseEnter={() => setHoveredProximamente(true)}
                     onMouseLeave={() => setHoveredProximamente(false)}
-                    className="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-black tracking-widest text-emerald-400 uppercase cursor-help transition-all duration-300 hover:scale-105 active:scale-95"
+                    className="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[11px] font-black tracking-widest text-emerald-400 uppercase cursor-help transition-all duration-300 hover:scale-105 active:scale-95"
                   >
                     PRÓXIMAMENTE
                   </span>
@@ -1721,7 +1721,7 @@ export default function HomeClient({
                 
                 {/* ROW 1: Title and Intro (ocupa ambas columnas para que la intro respire a lo ancho) */}
                 <div className="col-span-2 flex flex-col w-full">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.18em] text-zinc-400">
                     Álbum {selectedAlbum.year}
                   </span>
 
@@ -1735,7 +1735,7 @@ export default function HomeClient({
                     if (!resolvedIntro) return null;
 
                     return (
-                      <p className="mt-5 max-w-[640px] whitespace-pre-wrap text-[13px] leading-relaxed text-zinc-300 animate-fade-in">
+                      <p className="mt-5 max-w-[640px] whitespace-pre-wrap text-[14px] leading-relaxed text-zinc-300 animate-fade-in">
                         {resolvedIntro}
                       </p>
                     );
@@ -1754,15 +1754,15 @@ export default function HomeClient({
                   <div className="mt-7 grid w-full max-w-[max(180px,calc(100dvh-440px))] grid-cols-3 gap-4 text-center">
                     <div className="flex flex-col items-center gap-2.5">
                       <Heart className="h-5 w-5 text-zinc-300" />
-                      <span className="text-[11px] text-zinc-400">Te gusta</span>
+                      <span className="text-[12px] text-zinc-400">Te gusta</span>
                     </div>
                     <div className="flex flex-col items-center gap-2.5">
                       <Hourglass className="h-5 w-5 text-zinc-300" />
-                      <span className="text-[11px] text-zinc-400">{selectedAlbum.durationText}</span>
+                      <span className="text-[12px] text-zinc-400">{selectedAlbum.durationText}</span>
                     </div>
                     <div className="flex flex-col items-center gap-2.5">
                       <Disc3 className="h-5 w-5 text-zinc-300" />
-                      <span className="text-[11px] text-zinc-400">{selectedAlbum.tracksCount}</span>
+                      <span className="text-[12px] text-zinc-400">{selectedAlbum.tracksCount}</span>
                     </div>
                   </div>
                 </div>
@@ -1800,10 +1800,10 @@ export default function HomeClient({
 
                         {/* Título y duración */}
                         <div className="min-w-0 flex-1 flex flex-col justify-center">
-                          <span className="block truncate text-[14px] font-bold text-white">
+                          <span className="block truncate text-[15px] font-bold text-white">
                             {track.title}
                           </span>
-                          <span className="mt-0.5 block font-mono text-[11px] text-zinc-500">
+                          <span className="mt-0.5 block font-mono text-[12px] text-zinc-500">
                             {formatTime(track.duration)}
                           </span>
                         </div>
@@ -1816,7 +1816,7 @@ export default function HomeClient({
                           aria-label={`Me gusta ${track.title}`}
                         >
                           <HandIcon className="h-4 w-4" />
-                          <span className="text-[11px]">{trackLikes}</span>
+                          <span className="text-[12px]">{trackLikes}</span>
                         </button>
 
                         {/* Ver letra (chevron) */}
@@ -1876,7 +1876,7 @@ export default function HomeClient({
               </div>
               <div className="truncate min-w-0 pr-1">
                 <span className="block font-bold text-xs md:text-sm truncate text-white">{currentTrack.title}</span>
-                <span className="block text-zinc-400 text-[10px] md:text-xs truncate">{currentTrack.artist}</span>
+                <span className="block text-zinc-400 text-[11px] md:text-xs truncate">{currentTrack.artist}</span>
               </div>
             </div>
 
@@ -1906,7 +1906,7 @@ export default function HomeClient({
                   <SkipForward className="w-4 h-4 fill-current" />
                 </button>
               </div>
-              <div className="flex items-center gap-2 w-full text-[10px] text-zinc-400 font-mono">
+              <div className="flex items-center gap-2 w-full text-[11px] text-zinc-400 font-mono">
                 <span className="shrink-0">{formatTime(displayTime)}</span>
                 <div
                   onClick={handleSeek}
@@ -2002,14 +2002,14 @@ export default function HomeClient({
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isHomeActive ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
           >
             <HomeIcon className="w-5 h-5 md:w-6 md:h-6" />
-            <span className="text-[10px] md:text-[15px] font-medium">Inicio</span>
+            <span className="text-[11px] md:text-[16px] font-medium">Inicio</span>
           </button>
           <button
             onClick={openAbout}
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isAboutOpen ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
           >
             <Info className="w-5 h-5 md:w-6 md:h-6" />
-            <span className="text-[10px] md:text-[15px] font-medium">Sobre conexión</span>
+            <span className="text-[11px] md:text-[16px] font-medium">Sobre conexión</span>
           </button>
           {/* Ocultado temporalmente
           <button
@@ -2017,7 +2017,7 @@ export default function HomeClient({
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isMarketplaceOpen ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
           >
             <Store className="w-5 h-5 md:w-6 md:h-6" />
-            <span className="text-[10px] md:text-[15px] font-medium">Marketplace</span>
+            <span className="text-[11px] md:text-[16px] font-medium">Marketplace</span>
           </button>
           */}
           {/* Ocultado temporalmente
@@ -2026,7 +2026,7 @@ export default function HomeClient({
             className={`flex-1 md:flex-none w-full md:w-32 lg:w-40 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 cursor-pointer transition-colors ${isUniversoOpen ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
           >
             <Globe className="w-5 h-5 md:w-6 md:h-6" />
-            <span className="text-[10px] md:text-[15px] font-medium">Universo</span>
+            <span className="text-[11px] md:text-[16px] font-medium">Universo</span>
           </button>
           */}
         </nav>
