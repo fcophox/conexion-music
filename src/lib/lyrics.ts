@@ -54,14 +54,27 @@ export function serializeLyrics(lines: LyricLine[]): string {
     .join("\n");
 }
 
-// Etiquetas de sección, también en negrita: "[Coro]", "**[Coro]**". Debe
-// coincidir con SECTION_RE de scripts/align_lyrics.py.
-const SECTION_RE = /^[*_#\s]*\[[^\]]*\][*_:\s]*$/;
+// Etiquetas de sección: "[Coro]", "**{Puente}**", "(Verso 2)", "**Pre-coro**".
+// Un paréntesis sin nombre de sección se canta (coros). Debe coincidir con
+// SECTION_RE de scripts/align_lyrics.py.
+const SECTION_RE =
+  /^[*_#\s]*(?:[\[{][^\]}]*[\]}]?|\(?\s*(?:[úu]ltimo\s+)?(?:pre\s*-?\s*)?(?:verso|coro|estribillo|puente|intro|outro|verse|chorus|bridge)(?:\s+(?:final|\d+|[ivx]+|[a-c]))?\s*(?:[—–-][^)]*)?\)?)[*_:\s]*$/i;
 
 // Líneas que se cantan: ni vacías ni etiquetas de sección como "[Coro]".
 export function isSungLine(line: LyricLine): boolean {
   const text = line.text.trim();
   return text !== "" && !SECTION_RE.test(text);
+}
+
+// Letra para el público: sin etiquetas de sección ni los huecos que dejan.
+export function hideSectionLabels(lines: LyricLine[]): LyricLine[] {
+  const visible: LyricLine[] = [];
+  for (const line of lines) {
+    if (isSungLine(line)) visible.push(line);
+    else if (!line.text.trim() && visible.at(-1)?.text.trim()) visible.push(line);
+  }
+  if (visible.length && !visible[visible.length - 1].text.trim()) visible.pop();
+  return visible;
 }
 
 /**

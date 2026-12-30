@@ -43,9 +43,12 @@ KEYS_DIR = ROOT / "media" / "keys"
 SAMPLE_RATE = 16000
 
 TIMESTAMP_RE = re.compile(r"^\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]\s?")
-# Etiquetas de sección, también en negrita: "[Coro]", "**[Coro]**".
+# Etiquetas de sección: "[Coro]", "**{Puente}**", "(Verso 2)", "**Pre-coro**".
 # Debe coincidir con SECTION_RE de src/lib/lyrics.ts.
-SECTION_RE = re.compile(r"^[*_#\s]*\[[^\]]*\][*_:\s]*$")
+SECTION_RE = re.compile(
+    r"^[*_#\s]*(?:[\[{][^\]}]*[\]}]?|\(?\s*(?:[úu]ltimo\s+)?(?:pre\s*-?\s*)?(?:verso|coro|estribillo|puente|intro|outro|verse|chorus|bridge)(?:\s+(?:final|\d+|[ivx]+|[a-c]))?\s*(?:[—–-][^)]*)?\)?)[*_:\s]*$",
+    re.IGNORECASE,
+)
 
 # Parecido mínimo para dar dos palabras por iguales (Whisper oye "manta" por
 # "mantra") y parte de un verso que debe reconocerse para darlo por bueno.
