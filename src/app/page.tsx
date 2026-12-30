@@ -4,7 +4,7 @@ import { getCatalogWithStats, getMarketplaceProducts, getCarouselSlides } from "
 
 export const dynamic = "force-dynamic";
 
-// Interfaz principal del sitio. La v4 vive en /v4 (grupo de rutas "(v4)").
+// Interfaz principal del sitio. La v4 vive en /v4 y el borrador v5 en /v5.
 
 export default async function Page() {
   // Las canciones deshabilitadas desde el panel no llegan al playlist público.

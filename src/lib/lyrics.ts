@@ -54,17 +54,35 @@ export function serializeLyrics(lines: LyricLine[]): string {
     .join("\n");
 }
 
+// Etiquetas de sección: "[Coro]", "**{Puente}**", "(Verso 2)", "**Pre-coro**".
+// Un paréntesis sin nombre de sección se canta (coros). Debe coincidir con
+// SECTION_RE de scripts/align_lyrics.py.
+const SECTION_RE =
+  /^[*_#\s]*(?:[\[{][^\]}]*[\]}]?|\(?\s*(?:[úu]ltimo\s+)?(?:pre\s*-?\s*)?(?:verso|coro|estribillo|puente|intro|outro|verse|chorus|bridge)(?:\s+(?:final|\d+|[ivx]+|[a-c]))?\s*(?:[—–-][^)]*)?\)?)[*_:\s]*$/i;
+
 // Líneas que se cantan: ni vacías ni etiquetas de sección como "[Coro]".
 export function isSungLine(line: LyricLine): boolean {
   const text = line.text.trim();
-  return text !== "" && !/^\[[^\]]*\]$/.test(text);
+  return text !== "" && !SECTION_RE.test(text);
+}
+
+// Letra para el público: sin etiquetas de sección ni los huecos que dejan.
+export function hideSectionLabels(lines: LyricLine[]): LyricLine[] {
+  const visible: LyricLine[] = [];
+  for (const line of lines) {
+    if (isSungLine(line)) visible.push(line);
+    else if (!line.text.trim() && visible.at(-1)?.text.trim()) visible.push(line);
+  }
+  if (visible.length && !visible[visible.length - 1].text.trim()) visible.pop();
+  return visible;
 }
 
 /**
- * Sincronización automática aproximada para letras sin marcas: reparte las
+ * Tiempos aproximados para letras sin marcas (no escucha el audio): reparte las
  * líneas cantadas entre el final de la intro y el cierre de la canción, con
  * un peso según su longitud y una pausa extra entre estrofas (donde suele
- * haber instrumental). Es un punto de partida; lo exacto se marca a mano.
+ * haber instrumental). Solo es el respaldo de la vista pública; los tiempos
+ * reales los calcula scripts/align_lyrics.py desde el panel.
  */
 export function estimateTimings(lines: LyricLine[], duration: number): LyricLine[] {
   if (!(duration > 0)) return lines;

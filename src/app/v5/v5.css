@@ -1,0 +1,65 @@
+/* Controles deslizantes de la v5 (progreso y volumen): pista fina con la parte
+   recorrida en blanco. El porcentaje llega en la variable --fill. */
+.v5-range {
+  appearance: none;
+  height: 0.875rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v5-range:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.v5-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, rgb(255 255 255 / 0.85) var(--fill, 0%), rgb(255 255 255 / 0.15) var(--fill, 0%));
+}
+
+.v5-range::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, rgb(255 255 255 / 0.85) var(--fill, 0%), rgb(255 255 255 / 0.15) var(--fill, 0%));
+}
+
+/* La barra de progreso no muestra perilla hasta pasar el cursor. */
+.v5-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: calc((3px - 0.75rem) / 2);
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.v5-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.v5-range:hover::-webkit-slider-thumb,
+.v5-range:focus-visible::-webkit-slider-thumb,
+.v5-range--knob::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.v5-range:hover::-moz-range-thumb,
+.v5-range:focus-visible::-moz-range-thumb,
+.v5-range--knob::-moz-range-thumb {
+  opacity: 1;
+}
+
+.v5-range:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

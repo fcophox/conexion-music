@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { activeLineIndex, estimateTimings, isSynced, parseLyrics } from "@/lib/lyrics";
+import { activeLineIndex, estimateTimings, hideSectionLabels, isSynced, parseLyrics } from "@/lib/lyrics";
 
 /**
  * Letra de una canción. Mientras suena, resalta la línea actual, la mantiene
@@ -27,7 +27,7 @@ export default function LyricsView({
 }) {
   const lines = useMemo(() => {
     const parsed = parseLyrics(lyrics);
-    return isSynced(parsed) ? parsed : estimateTimings(parsed, duration);
+    return hideSectionLabels(isSynced(parsed) ? parsed : estimateTimings(parsed, duration));
   }, [lyrics, duration]);
   const synced = isSynced(lines);
   const active = synced && isCurrent ? activeLineIndex(lines, time) : -1;
@@ -57,7 +57,7 @@ export default function LyricsView({
   }, [active]);
 
   if (!synced) {
-    return <div className={`whitespace-pre-line ${className ?? ""}`}>{lyrics}</div>;
+    return <div className={`whitespace-pre-line ${className ?? ""}`}>{lines.map((l) => l.text).join("\n")}</div>;
   }
 
   const highlighting = active >= 0;

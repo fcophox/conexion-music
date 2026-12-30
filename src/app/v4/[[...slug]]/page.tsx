@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
-import { V4Client } from "../../V4Client";
-import { sectionDocumentTitle, sectionFromSlug } from "../../sections";
+import { V4Client } from "../V4Client";
+import { sectionDocumentTitle, sectionFromSlug } from "../sections";
 
 export const dynamic = "force-dynamic";
 

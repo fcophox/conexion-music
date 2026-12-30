@@ -9,9 +9,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/stream/**": ["./media/hls/**/*", "./media/keys/**/*"],
   },
-  // La interfaz original volvió a la raíz y la v4 a /v4: las direcciones que
-  // ya se compartieron (/old-version y las secciones de la v4) siguen
-  // funcionando.
+  // La v4 estuvo un tiempo en la raíz y la home actual en /old-version: las
+  // direcciones que ya se compartieron siguen funcionando.
   async redirects() {
     return [
       { source: "/old-version", destination: "/", permanent: false },

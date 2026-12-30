@@ -1,6 +1,6 @@
 import { Archivo } from "next/font/google";
 
-// Tipografía de la v4. El panel y la interfaz principal siguen con la del layout raíz.
+// Tipografía propia de la v4 (variable): no cambia la del resto del sitio.
 const archivo = Archivo({
   subsets: ["latin"],
 });

@@ -28,6 +28,7 @@ import {
   reorderCarouselSlides,
 } from "@/lib/catalog";
 
+import { alignLyrics } from "@/lib/align-lyrics";
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -172,6 +173,30 @@ export async function POST(request: NextRequest, ctx: RouteContext) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
     return NextResponse.json({ ok: true, bgImage: result.bgImage, lyrics });
+  }
+
+  if (endpoint === "align-lyrics") {
+    let body: { trackId?: unknown; lyrics?: unknown };
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "bad request" }, { status: 400 });
+    }
+
+    const trackId = Number(body.trackId);
+    if (!Number.isInteger(trackId) || trackId <= 0) {
+      return NextResponse.json({ error: "trackId inválido" }, { status: 400 });
+    }
+    const lyrics = typeof body.lyrics === "string" ? body.lyrics : "";
+    if (!lyrics.trim()) {
+      return NextResponse.json({ error: "La canción no tiene letra" }, { status: 400 });
+    }
+
+    const result = await alignLyrics(trackId, lyrics, request.signal);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+    return NextResponse.json(result.alignment);
   }
 
   if (endpoint === "upload") {

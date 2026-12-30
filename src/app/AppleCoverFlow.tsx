@@ -180,7 +180,7 @@ export default function AppleCoverFlow({
                   />
                   {item.disabled && (
                     <span className="absolute inset-0 flex items-center justify-center bg-black/25">
-                      <span className="rounded-full bg-[#FFC107]/95 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-black shadow-lg">
+                      <span className="rounded-full bg-[#FFC107]/95 px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-black shadow-lg">
                         Pronto
                       </span>
                     </span>

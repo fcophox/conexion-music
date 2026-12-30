@@ -135,6 +135,10 @@ export function useSecureAudio(options: { onEnded: () => void }) {
     }
   }, []);
 
+  // Segundo exacto de este instante: `time` solo se refresca unas 4 veces por
+  // segundo, demasiado poco para marcar el inicio de un verso.
+  const getTime = useCallback(() => audioRef.current?.currentTime ?? 0, []);
+
   const setVolume = useCallback((volume: number, muted: boolean) => {
     const audio = audioRef.current;
     if (audio) {
@@ -143,5 +147,5 @@ export function useSecureAudio(options: { onEnded: () => void }) {
     }
   }, []);
 
-  return { load, stop, play, pause, seek, setVolume, time, duration, readyTrackId };
+  return { load, stop, play, pause, seek, setVolume, getTime, time, duration, readyTrackId };
 }

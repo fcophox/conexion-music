@@ -32,7 +32,7 @@ const VERSIONS: Version[] = [
     path: "/v4",
     status: "archivada",
     description:
-      "La interfaz que estuvo en la raíz hasta diciembre de 2026. Se conserva como referencia, fuera de los buscadores.",
+      "Fue la principal durante un tiempo. Se conserva en su propia ruta, fuera de los buscadores.",
     sections: [
       { label: "Playlist", path: "/v4/playlist" },
       { label: "Discos", path: "/v4/albums" },
@@ -40,11 +40,11 @@ const VERSIONS: Version[] = [
     ],
   },
   {
-    name: "Interfaz principal",
+    name: "Principal",
     path: "/",
     status: "actual",
     description:
-      "La interfaz que ve el público. Vive en la raíz; /old-version, su dirección anterior, redirige aquí.",
+      "La interfaz que ve el público. Vive en la raíz; la dirección /old-version redirige aquí.",
   },
 ];
 
